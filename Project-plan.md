@@ -4,7 +4,7 @@
 
 ___What is the aim of your project? What question(s) do you want to answer with your research?___
 
-The aim of the project is to re-do certain bioinformatic parts of the study “Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilum” and analyse the results. The goal of the study was to analyse how the bacteria  Leptospirillum ferriphilum adapts to different environment, especially since the bacteria has a unique ability to oxidize iron and sulfur minerals, making it useful in extracting metals from ores. The questions that I want to answer is which features are important for L. ferriphilum when adapting to its environment. I also want to study, if my results and the study’s result differ and why that might be. 
+The aim of the project is to re-do certain bioinformatic parts of the study “Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilum” and analyse the results. The goal of the study was to analyse how the bacteria  Leptospirillum ferriphilum adapts to different environment, which is interesting since the bacteria has a unique ability to oxidize iron and sulfur minerals, making it useful in extracting metals from ores. The questions that I want to answer is which features are important for L. ferriphilum when adapting to its environment. I also want to study, if my results and the study’s result differ and why that might be. 
 
 ___What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?___
 
@@ -15,7 +15,7 @@ ___What is the time frame for your project? Can you define some time checkpoints
 |Date|Step|Run time (min)|Deadline|
 |:---|:---|:---|:---|
 |31/3|FastQC, Trimmomatic, Canu|750 min||
-|13/4|QUAST, Prokka|20 min|Genome assembly + genome annotation|
+|13/4|QUAST, Prokka|20 min|Genome assembly and genome annotation|
 |18/4|BWA|300 min||
 |19/4|DESeq2||Comparative genomics|
 |25/4|Analyse data|||
@@ -27,8 +27,8 @@ All of the softwares should have been run by the 19 of April and then I plan on 
 
 ___What types of data will you be handling? How much space do you need in order to store the data?___
 
-The data that I will handle is raw data of a genome sequence from the bacteria Leptospirillum ferriphilum. For my folder I have a limited use of data of 32 Gb. However, 
+The data that I will handle is raw data of a genome sequence from the bacteria Leptospirillum ferriphilum. For my folder I have a limited use of data of 32 Gb. However, the space limit should not be a problem for my dataset. 
 
 ___How will you organize your data?___
 
-It is important to have a good structure of the data since it will be easier to understand the steps and the results. I will keep the metadata from the dataset since it tells us how the data was generated 
+It is important to have a good structure of the data since it will be easier to understand the steps and the results. I will keep the metadata from the dataset since it tells us how the data was generated which will better our understanding of the results. When organizing the working directory, it is important to separate data and code, have unique and matching names and compress big data files. 
