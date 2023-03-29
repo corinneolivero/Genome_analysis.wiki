@@ -1,6 +1,6 @@
-**__PROJECT PLAN__**
+# **__PROJECT PLAN__**
 
-**Corinne Olivero**
+## **Corinne Olivero**
 
 ___What is the aim of your project? What question(s) do you want to answer with your research?___
 
@@ -10,6 +10,25 @@ ___What type of analyses will you perform in order to answer these questions? An
 
 To answer the question, the most important step is to use DESeq2 which is a software program used to analyse gene features under certain conditions. However, to use DESeq2 we need to use certain bioinformatic tools beforehand. When we have our raw data, the first step is to use FastQC which is a tool used to check the quality of the short reads. Next, I would use Trimmomatic, if necessary, since it trims the data and remove the adaptors. Thereafter, Canu could be used which is a tool that assembles the DNA sequence. This software takes a very long time, around 11 hours which means that it is important to run the software early in the method. As an assembly evaluation, QUAST could be used and thereafter the annotation tool Prokka. The aligner tool that I would use is BWA which takes around 5 hours to run. Lastly, I would use DESeq2 to analyse my data. 
 
+___What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyze the data?___
+
+|Date|Step|Run time (min)|Deadline|
+|:---|:---|:---|:---|
+|31/3|FastQC, Trimmomatic, Canu|750 min||
+|13/4|QUAST, Prokka|20 min|Genome assembly + genome annotation|
+|18/4|BWA|300 min||
+|19/4|DESeq2||Comparative genomics|
+|25/4|Analyse data|||
+|26/4|Analyse data|||
+|10/5|Analyse data||RNA mapping|
+
+All of the softwares should have been run by the 19 of April and then I plan on analysing the results from then on. 
 
 
+___What types of data will you be handling? How much space do you need in order to store the data?___
 
+The data that I will handle is raw data of a genome sequence from the bacteria Leptospirillum ferriphilum. For my folder I have a limited use of data of 32 Gb. However, 
+
+___How will you organize your data?___
+
+It is important to have a good structure of the data since it will be easier to understand the steps and the results. I will keep the metadata from the dataset since it tells us how the data was generated 
