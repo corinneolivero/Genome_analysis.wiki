@@ -24,6 +24,4 @@ All of the softwares should have been run by the 26th of April and then I plan o
 
 The data that I will handle is raw data of a genome sequence from the bacteria Leptospirillum ferriphilum. For my folder I have a limited use of data of 32 Gb. Some files will be quite big and therefore a personal folder called /proj/genomeanalysis2023/nobackup/work/ will be created. 
 
-___How will you organize your data?___
-
 It is important to have a good structure of the data since it will be easier to understand the steps and the results. I will keep the metadata from the dataset since it tells us how the data was generated which will better our understanding of the results. When organizing the working directory, it is important to separate data and code, have unique and matching names and compress big data files. To easier understand the project and backtrack if something goes wrong, I will keep a log book and update what I have done. For my project folders, I will name the scripts i numerical order and I will also push my code to Github so that it is updated. 
