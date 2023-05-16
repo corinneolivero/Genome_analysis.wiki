@@ -111,7 +111,7 @@ Figure XX.
 
 
 ## Reads preprocessing - Trimmomatic
-Trimmomatic is tool used to trim and filter sequence reads to improve the quality of the sequence. The code to run trimmomatic is the following:
+Trimmomatic is tool used to trim and filter sequence reads to improve the quality of the sequence. The trimming was done on the ERR2036629 file with both the forward and the reverse strands. The code to run trimmomatic is the following:
 ~~~
 java -jar $TRIMMOMATIC_HOME/trimmomatic.jar \
 PE -threads 4 -phred33 \
@@ -128,10 +128,38 @@ PE -threads 4 -phred33 \
  MINLEN:40 \
  MAXINFO:40:0.5;
 ~~~
+`PE` means that the input data is in paired end format and `-threads` specify the number of threads used which in this case is 4 and `-phred33` is the base quality. Next, we have `/home/cool6280/project_genome_analysis/raw_data/RNA_raw_data/ERR2036629_1.fastq.gz \` and `/home/cool6280/project_genome_analysis/raw_data/RNA_raw_data/ERR2036629_2.fastq.gz \` which is the input file for the forward read and the reverse read respectively. 
 
+The results from Trimmomatic were four files named `forward_unpaired`, `forward_paired`, `reverse_paired` and `reverse_unpaired`. 
 
 
 ## Aligner - BWA
+To align the genome BWA was used which is a tool for mapping DNA sequences against a reference genome. To run BWA I used the code:
+~~~
+cd $SNIC_TMP/
+bwa index $REF -p lferrdb
+
+running_bwa() {
+  # Create a unique output directory for this run
+  OUTDIR="/proj/genomeanalysis2023/nobackup/work/cool6280/bwa_output/"
+  mkdir -p "$OUTDIR"
+
+  bwa mem lferrdb $INPUT/${i}_P1.trim.fastq.gz $INPUT/${i}_P2.trim.fastq.gz | samtools view -S -b | samtools sort -o ${i}_bwa_sorted.bam
+  samtools index ${i}_bwa_sorted.bam
+  cp ${i}_bwa_sorted.bam "$OUTDIR"
+}
+
+
+for i in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633 ERR2117288 ERR2117289 ERR2117290 ERR2117291 ERR2117292
+do
+  running_bwa "$i" &
+done
+wait
+~~~
+Since the files were very large and my user has limited amount of space, I used `$SNIC_TMP/` so that I would not go over 32 GB om memory that I have on på desktop. `bwa index $REF -p lferrdb` was used to index the reference genome which was the fasta file from Canu as well as specifying that the output name should be `lferrdb`.
+
+The `for` loop is used to  
+
 
 ## Differential expression - HTSeq and DESeq2
 
