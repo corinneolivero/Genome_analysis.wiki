@@ -53,7 +53,7 @@ To annotate the assembled genome from Canu we use the software tool Prokka. Prok
 ~~~
 prokka --outdir $OUTPUT --force --addgenes --genus Leptospirillum --species ferriphilum --gram neg --usegenus --prefix Leptospirillum $INPUT
 ~~~
-
+Where `force` overwrites existing files if there are any of the same in the output and `addgenes` adds gene features to the output file. `genus` `species` and `gram` all specify which type of bacterial genome it will annotate and the bacteria's egenskaper. Lastly, the parameter `usegenus` uses the specified species name as the output file and `prefix` sets the prefix for the output files. 
 
 # 2. RNA analyses
 
