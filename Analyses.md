@@ -71,8 +71,11 @@ From the annotation different Leptospirillum files were created where the Leptos
 
 
 # 2. RNA analyses
+From the Illumina RNA raw reads we want to do a differential expression analysis. However, we firstly need to to a quality control of the reads, preprocess the reads, align the sequence and finally do a differential expression. To do this we use the programs FastQC, Trimmomatic, BWA, HTSeq and DESeq2 respectively. 
 
 ## Reads quality control -FastQC
+FastQC is a tool used to analyse sequence data 
+
 
 ## Reads preprocessing - Trimmomatic
 
