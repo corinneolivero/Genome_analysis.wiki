@@ -69,6 +69,8 @@ The results from Prokka in compiled in the table below.
 
 From the annotation different Leptospirillum files were created where the Leptospirillum.gff was the file to be used in later steps when aligning the genome. 
 
+## Synteny comparison - Blasn
+
 
 # 2. RNA analyses
 From the Illumina RNA raw reads we want to do a differential expression analysis. However, we firstly need to to a quality control of the reads, preprocess the reads, align the sequence and finally do a differential expression. To do this we use the programs FastQC, Trimmomatic, BWA, HTSeq and DESeq2 respectively. 
@@ -80,6 +82,9 @@ fastqc -t 4 -o $OUTPUT -d $OUTPUT $INPUT
 ~~~
 `-t` specifies the number of threads which in this case is 4. `-o` sets the output directory whilst `-d` decides the data directory. 
 
+This resulted in six different ERR files with the different attributes in the same such as "P1", "P2", "S1" and "S2". "P1" indicates that the FastQC analyses was performed on the first file in the paired-end sequence and "P2" means that it was performed on the second file. "S1" means that the analyses was performed on the first file in the single-end sequence and "S2" means that it was performed on the second file of single-end. 
+
+The results from FastQC can be seen in the following images.     
 
 ## Reads preprocessing - Trimmomatic
 
@@ -88,9 +93,8 @@ fastqc -t 4 -o $OUTPUT -d $OUTPUT $INPUT
 ## Differential expression - HTSeq and DESeq2
 
 
-# 3. Synteny comparison
 
-## Blastn
+
 
 
 
