@@ -22,7 +22,32 @@ To evaluate the assembly we use the python based software tool QUAST which compa
 ~~~
 quast.py $INPUT -R $REF -o $OUTPUT
 ~~~
-The `$INPUT` is the fasta file from Canu and the `$REF` is 
+The `$INPUT` is the fasta file from Canu and the `$REF` is a reference fasta file from the raw data. 
+(from the report.pfd in quast)
+|Report|my_DNA_assembly.contigs|
+|:---|:---|
+|Genome fraction (%)|97.567|
+|Duplication ratio|1.006|
+|Largest alignment|1566931|
+|Total aligned length|2562084|
+|N50|2562084|
+|L50|1|
+
+|Misassemblies|my_DNA_assembly.contigs|
+|:---|:---|
+|Misassemblies|1|
+|Misassembled contigs length|2562084|
+|Mismatches|2|
+|Indels|220|
+|Indels length|261|
+
+|Unaligned|my_DNA_assembly.contigs|
+|:---|:---|
+|Fully unaligned contigt|1|
+|Fully unaligned length|41871|
+
+
+
 
 ## Annotation - Prokka
 
