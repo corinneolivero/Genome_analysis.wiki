@@ -48,9 +48,11 @@ The `$INPUT` is the fasta file from Canu and the `$REF` is a reference fasta fil
 
 
 
-
 ## Annotation - Prokka
-
+To annotate the assembled genome from Canu we use the software tool Prokka. Prokka can predicting genes, identifying protein-coding sequences, and annotating functional elements. To run Prokka, the following command was used.
+~~~
+prokka --outdir $OUTPUT --force --addgenes --genus Leptospirillum --species ferriphilum --gram neg --usegenus --prefix Leptospirillum $INPUT
+~~~
 
 
 # 2. RNA analyses
