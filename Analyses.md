@@ -55,6 +55,21 @@ prokka --outdir $OUTPUT --force --addgenes --genus Leptospirillum --species ferr
 ~~~
 Where `force` overwrites existing files if there are any of the same in the output and `addgenes` adds gene features to the output file. `genus` `species` and `gram` all specify which type of bacterial genome it will annotate and the bacteria's egenskaper. Lastly, the parameter `usegenus` uses the specified species name as the output file and `prefix` sets the prefix for the output files. 
 
+The results from Prokka in compiled in the table below. 
+||Result|
+|:---|:---|
+|Contigs|2|
+|Bases|2603955|
+|CDS|2588|
+|CRISPR|1|
+|Gene|2643|
+|rRNA|6|
+|tRNA|48|
+|tmRNA|1|
+
+From the annotation different Leptospirillum files were created where the Leptospirillum.gff was the file to be used in later steps when aligning the genome. 
+
+
 # 2. RNA analyses
 
 ## Reads quality control -FastQC
