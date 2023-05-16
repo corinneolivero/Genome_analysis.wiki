@@ -1,24 +1,24 @@
-# Assemble and annotate the genome
+# 1. Genome assembly
 
-### FastQC - Reads quality control
+## DNA assembly - Canu
+~~~
+blablavla
+~~~
 
-### Trimmomatic - Reads preprocessing
+## Assembly evaluation - QUAST
 
-### Canu - DNA assembly
-
-### QUAST - Assembly evaluation
-
-### Prokka - Annotation
-
-### BWA - Aligner
-
-### HTSeq - Differential expression
-
-### DESeq2 - Differential expression
-
-
-# Comparative genomics
+## Annotation - Prokka
 
 
 
-# RNA mapping
+# 2. Differential expression
+
+## Reads quality control -FastQC
+
+## Reads preprocessing - Trimmomatic
+
+## Aligner - BWA
+
+## Differential expression - HTSeq and DESeq2
+
+
