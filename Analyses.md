@@ -6,10 +6,23 @@ Canu is a software tool used to assemble a whole genome sequence. To run the sof
 ~~~
 canu -p my_DNA_assembly -d /home/cool6280/project_genome_analysis/Genome_analysis/analyses genomeSize=3m useGrid=false maxThreads=4 -pacbio-raw /home/cool6280/project_genome_analysis/raw_data/DNA_raw_data/*
 ~~~
-'canu'
+`canu` is the command to run the software Canu. The `p` sets the prefix for the DNA assembly and the `d` specifies the output of the software. `genomeSize` was set to 3 million base pairs and `useGrid` was set to false since we do not want to use grid computing. `maxThreads` was 4 meaning that we want 4 maximum number of threads. Lastly, ´-pacbio-raw´ was used to specify that the input reads are raw reads from PacBio. The rest of the parameters were set as default. 
+
+The results from canu was sammanställt in the table below. 
+|ID|Length|Coverage|
+|:---|:---|:---|
+|1|2562084|26.58|
+|2|41871|8.28|
+|3|4559|1.00|
+
+The first contig is very long and has a high coverage suggesting that it represents a significant portion of the genome. The second contig is relatively large but much smaller than the first contig. It also has a lower coverage. The third contig is very short and has a low coverage meaning that it is a relatively small or less well-covered genomic region.
 
 ## Assembly evaluation - QUAST
-
+To evaluate the assembly we use the python based software tool QUAST which compares and evaluates the genome assembly from Canu. The following code was used to run QUAST in SLURM.
+~~~
+quast.py $INPUT -R $REF -o $OUTPUT
+~~~
+The `$INPUT` is the fasta file from Canu and the `$REF` is 
 
 ## Annotation - Prokka
 
