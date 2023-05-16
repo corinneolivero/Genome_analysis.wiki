@@ -84,8 +84,30 @@ fastqc -t 4 -o $OUTPUT -d $OUTPUT $INPUT
 
 This resulted in six different ERR files with the different attributes in the same such as "P1", "P2", "S1" and "S2". "P1" indicates that the FastQC analyses was performed on the first file in the paired-end sequence and "P2" means that it was performed on the second file. "S1" means that the analyses was performed on the first file in the single-end sequence and "S2" means that it was performed on the second file of single-end. 
 
-The results from FastQC can be seen in the following images.     
+The results from FastQC can be seen in the following images.    
+ 
 ![per_sequence_gc_content](https://github.com/corinneolivero/Genome_analysis/assets/92521444/a82ef884-d24f-4a5e-a281-2e95bad40bd7)
+
+Figure XXX.
+
+
+Duplication level:
+
+![duplication_levels](https://github.com/corinneolivero/Genome_analysis/assets/92521444/77ca8150-f8ba-421e-9b5e-bddf31b00b98)
+
+Figure XX. 
+
+Sequence quality:
+
+![per_sequence_quality](https://github.com/corinneolivero/Genome_analysis/assets/92521444/2e8073ef-1669-43d7-b230-e492360edb89)
+
+Figure XX.
+
+Adaptor content:
+
+![adapter_content](https://github.com/corinneolivero/Genome_analysis/assets/92521444/a4d8f2ab-2dcf-4673-9bde-4e1b4cc0d4c5)
+
+Figure XX.
 
 
 ## Reads preprocessing - Trimmomatic
