@@ -17,6 +17,9 @@ The results from canu was sammanställt in the table below.
 
 The first contig is very long and has a high coverage suggesting that it represents a significant portion of the genome. The second contig is relatively large but much smaller than the first contig. It also has a lower coverage. The third contig is very short and has a low coverage meaning that it is a relatively small or less well-covered genomic region.
 
+![readlengths-cor](https://github.com/corinneolivero/Genome_analysis/assets/92521444/ae1c382f-920b-48ec-9f98-38b433259fb8)
+
+
 ## Assembly evaluation - QUAST
 To evaluate the assembly we use the python based software tool QUAST which compares and evaluates the genome assembly from Canu. The following code was used to run QUAST in SLURM.
 ~~~
@@ -46,6 +49,10 @@ The `$INPUT` is the fasta file from Canu and the `$REF` is a reference fasta fil
 |Fully unaligned contigt|1|
 |Fully unaligned length|41871|
 
+<img width="485" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/a7f7db43-a921-4cf3-a5bc-e6779a789731">
+
+
+<img width="493" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/e488a071-444b-4eef-8834-508b602c3dd8">
 
 
 ## Annotation - Prokka
