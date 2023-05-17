@@ -20,8 +20,8 @@ From the file: `my_DNA_assembly.seqStore.sh` this figure was obtained
 
 ![readlengths-cor](https://github.com/corinneolivero/Genome_analysis/assets/92521444/ae1c382f-920b-48ec-9f98-38b433259fb8)
 
-Figure 1. _The different read lengths for the different contigt.
-_
+Figure 1. _The different read lengths for the different contigt._
+
 ## Assembly evaluation - QUAST
 To evaluate the assembly we use the python based software tool QUAST which compares and evaluates the genome assembly from Canu. The following code was used to run QUAST in SLURM.
 ~~~
@@ -96,7 +96,7 @@ The output from BLAST, the ysk file and the reference genome is used to run thro
 
 <img width="679" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/4b3fed70-12a2-44bd-8942-b3369217f08b">
 
-Figure 4. 
+Figure 4. _The results from using ACT on the three files that were used in BlastN._
 
 # 2. RNA analyses
 From the Illumina RNA raw reads we want to do a differential expression analysis. However, we firstly need to to a quality control of the reads, preprocess the reads, align the sequence and finally do a differential expression. To do this we use the programs FastQC, Trimmomatic, BWA, HTSeq and DESeq2 respectively. 
@@ -114,26 +114,22 @@ The results from FastQC can be seen in the following images.
  
 ![per_sequence_gc_content](https://github.com/corinneolivero/Genome_analysis/assets/92521444/a82ef884-d24f-4a5e-a281-2e95bad40bd7)
 
-Figure 5. 
+Figure 5. _The GC distribution over all sequences where the red line represents the GC count per read and the blue line represents the theoretical distribution._
 
-
-Duplication level:
 
 ![duplication_levels](https://github.com/corinneolivero/Genome_analysis/assets/92521444/77ca8150-f8ba-421e-9b5e-bddf31b00b98)
 
-Figure 6.  
+Figure 6. _The duplication level where the graph represents the percentage of sequences that remain if duplicated. The red line represents the duplication sequence and the blue line represents the total sequence. _
 
-Sequence quality:
 
 ![per_sequence_quality](https://github.com/corinneolivero/Genome_analysis/assets/92521444/2e8073ef-1669-43d7-b230-e492360edb89)
 
-Figure 7. 
+Figure 7. _Graph representing the sequence quality with the quality score distributed over all sequences. The line represent the average quality per read._ 
 
-Adaptor content:
 
 ![adapter_content](https://github.com/corinneolivero/Genome_analysis/assets/92521444/a4d8f2ab-2dcf-4673-9bde-4e1b4cc0d4c5)
 
-Figure 8. 
+Figure 8. _The adapter content._
 
 
 ## Reads preprocessing - Trimmomatic
@@ -196,7 +192,7 @@ htseq-count -f bam -r pos -s reverse -t CDS -i ID $INPUT/${i}_bwa_sorted.bam $RE
 
 The results from HTSeq were 10 text files that looked like the following:
 
-Table 6. 
+Table 6. _A small part from one of the text files from HTSeq. The table has the columns 'Genomic ID' and 'Number of reads'. _
 |Genomic ID|Number of reads|
 |:---|:---|
 |KHDNGCID_02618|460|
@@ -207,7 +203,6 @@ Table 6.
 The number of reads represent the number of reads that were mapped to that specific feature. This means that for the genomic feature KHDNGCID_02618, there were 460 reads that could be mapped to that feature. 
 
 From the results of the HTSeq, DESeq2 was used to...
-
 
   
 
