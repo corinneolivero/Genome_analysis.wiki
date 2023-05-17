@@ -156,16 +156,30 @@ do
 done
 wait
 ~~~
-Since the files were very large and my user has limited amount of space, I used `$SNIC_TMP/` so that I would not go over 32 GB om memory that I have on på desktop. `bwa index $REF -p lferrdb` was used to index the reference genome which was the fasta file from Canu as well as specifying that the output name should be `lferrdb`.
+Since the files were very large and my user has limited amount of space, I used `$SNIC_TMP/` so that I would not go over 32 GB om memory that I have on på desktop. `bwa index $REF -p lferrdb` was used to index the reference genome which was the fasta file from Canu as well as specifying that the output name should be `lferrdb`. The function `running_bwa` firstly creates an output file named `$OUTDIR` where the directory is placed in the folder `nobackup` since the tool creates very large files which cannot be stored in my personal directory. To then run the program `bwa mem lferrdb $INPUT/${i}_P1.trim.fastq.gz $INPUT/${i}_P2.trim.fastq.gz | samtools view -S -b | samtools sort -o ${i}_bwa_sorted.bam` is used. After `samtools view` we have the command `-S` which indicates that the input file is SAM format and then `-b` which indicates that the output file should be BAM. The `for -loop` is used to parallellize the function.
 
-The `for` loop is used to  
+The results from BWA are five generated files with the names `lferrdb.amb`, `lferrdb.ann`, `lferrdb.bwt`, `lferrdb.pac`, `lferrdb.sa`. `lferrdb.amb` contains the prefix array and is used to locate potential alignment positions. `lferrdb.ann` has annotation information and `lferrdb.bwt`contains the BWT of the reference sequence. `lferrdb.pac` has the packed sequence and `lferrdb.sa` contains the suffix array. 
 
 
 ## Differential expression - HTSeq and DESeq2
+To do the differential expression of the genome the python packade HTSeq was used. HTSeq can show the functionalities for counting reads mapped to genomic features. To run HTSeq the following code was used:
+~~~
+htseq-count -f bam -r pos -s reverse -t CDS -i ID $INPUT/${i}_bwa_sorted.bam $REF > ${i}_count.txt
+~~~
+`-f bam` specifies that the input file is a BAM file and `r pos` means that the strands are in the same orientation as the reference genome. `-s reverse` means that the feature strand is reverse. `-t CDS` is used so that HTSeq knows that the feature type should be counted as CDS and `-i ID` means that attribute is used to identify the features. 
 
+The results from HTSeq were 10 text files that looked like the following:
 
+|Genomic ID|Number of reads|
+|:---|:---|
+|KHDNGCID_02618|460|
+|KHDNGCID_02619|431|
+|KHDNGCID_02620|748|
+|KHDNGCID_02621|250|
 
-
+  
+  
+  
 
 
 
