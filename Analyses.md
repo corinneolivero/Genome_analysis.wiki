@@ -69,8 +69,17 @@ The results from Prokka in compiled in the table below.
 
 From the annotation different Leptospirillum files were created where the Leptospirillum.gff was the file to be used in later steps when aligning the genome. 
 
-## Synteny comparison - Blasn
+## Synteny comparison - BLASTN
+From the program Canu we got a raw DNA alignment. However, to compare the gene conservation in different genomes. 
 
+~~~
+blastn -subject $FILE -query $IN -outfmt 6 > $OUT/blast_out.txt
+~~~
+`-subject $FILE` is used to specify which query sequences that will be compared and `-query $IN` specifies the query sequence. `-outfmt 6` means that the output format should be a tabular format. 
+
+<img width="679" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/4b3fed70-12a2-44bd-8942-b3369217f08b">
+
+Figure XX
 
 # 2. RNA analyses
 From the Illumina RNA raw reads we want to do a differential expression analysis. However, we firstly need to to a quality control of the reads, preprocess the reads, align the sequence and finally do a differential expression. To do this we use the programs FastQC, Trimmomatic, BWA, HTSeq and DESeq2 respectively. 
@@ -176,6 +185,11 @@ The results from HTSeq were 10 text files that looked like the following:
 |KHDNGCID_02619|431|
 |KHDNGCID_02620|748|
 |KHDNGCID_02621|250|
+
+The number of reads represent the number of reads that were mapped to that specific feature. This means that for the genomic feature KHDNGCID_02618, there were 460 reads that could be mapped to that feature. 
+
+From the results of the HTSeq, DESeq2 was used to...
+
 
   
   
