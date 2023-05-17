@@ -206,10 +206,30 @@ From the results of the HTSeq, DESeq2 was used to...
 
   
 
-<img width="569" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/00d8a310-08e4-493f-8072-20f5d54d3412">
+![Rplot](https://github.com/corinneolivero/Genome_analysis/assets/92521444/4964d556-9be9-4ddb-b79d-996b1968c094)
 
-Figure 9. 
-  
+Figure 9. _Plot showing the mean count on the x-axis and the standard deviation of the count on the y-axis. Each point on the plot represents a gene. In this plot the data used is rlog-transformed count data. _
 
+![Rplot01](https://github.com/corinneolivero/Genome_analysis/assets/92521444/e51628ab-f3ed-4239-8f96-f71966e69cb9)
 
+Figure 10. _Plot showing the mean count on the x-axis and the standard deviation of the count on the y-axis. Each point on the plot represents a gene. Plot over the normalized count data._ 
 
+![Rplot02](https://github.com/corinneolivero/Genome_analysis/assets/92521444/0238f0d1-9030-48cf-84bb-6e077748504d)
+
+Figure 11. _Plot showing the mean count on the x-axis and the standard deviation of the count on the y-axis. Each point on the plot represents a gene. Plot over the variance-stabilized count data. _
+
+![Rplot03](https://github.com/corinneolivero/Genome_analysis/assets/92521444/885b9fa0-4b3a-46cf-b4bd-0d357f707a6c)
+
+Figure 12. _A scattered plot to see the variation based on PCA coordinates. _
+
+![Rplot04](https://github.com/corinneolivero/Genome_analysis/assets/92521444/31c150d7-85f9-4ad5-bd4b-b5e311f28181)
+
+Figure 13. _A MA plot based on the differential expression analysis._
+
+![Rplot05](https://github.com/corinneolivero/Genome_analysis/assets/92521444/85c05f55-add1-478d-ba08-2728e518afee)
+
+Figure 14. _A heatmap visualizing the pairwise distances between samples based on their gene expression. The color intensity represents the similarity or dissimilarity between samples, with darker colors indicating greater dissimilarity._
+
+![Rplot06](https://github.com/corinneolivero/Genome_analysis/assets/92521444/57a38f3b-4ff2-470e-9a49-ce923128bdc5)
+
+Figure 15. _A heatmap over the 20 significantly differentially expressed genes with the rows represent the genes, and the columns represent the samples. The color intensity represents the expression levels, with higher expression values indicated by darker colors._
