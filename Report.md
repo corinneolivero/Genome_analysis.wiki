@@ -7,8 +7,8 @@ Canu is a software tool used to assemble a whole genome sequence. To run the sof
 canu -p my_DNA_assembly -d /home/cool6280/project_genome_analysis/Genome_analysis/analyses genomeSize=3m useGrid=false maxThreads=4 -pacbio-raw /home/cool6280/project_genome_analysis/raw_data/DNA_raw_data/*
 ~~~
 `canu` is the command to run the software Canu. The `p` sets the prefix for the DNA assembly and the `d` specifies the output of the software. `genomeSize` was set to 3 million base pairs and `useGrid` was set to false since we do not want to use grid computing. `maxThreads` was 4 meaning that we want 4 maximum number of threads. Lastly, ´-pacbio-raw´ was used to specify that the input reads are raw reads from PacBio. The rest of the parameters were set as default. 
-
-The results from canu was sammanställt in the table below. 
+ 
+Table 1. _The results from Canu where the first three contigs are displayed. The columns consists of ID, Length and Coverage for each of the three contigt._
 |ID|Length|Coverage|
 |:---|:---|:---|
 |1|2562084|26.58|
@@ -16,10 +16,12 @@ The results from canu was sammanställt in the table below.
 |3|4559|1.00|
 
 The first contig is very long and has a high coverage suggesting that it represents a significant portion of the genome. The second contig is relatively large but much smaller than the first contig. It also has a lower coverage. The third contig is very short and has a low coverage meaning that it is a relatively small or less well-covered genomic region.
+From the file: `my_DNA_assembly.seqStore.sh` this figure was obtained
 
 ![readlengths-cor](https://github.com/corinneolivero/Genome_analysis/assets/92521444/ae1c382f-920b-48ec-9f98-38b433259fb8)
 
-
+Figure 1. _The different read lengths for the different contigt.
+_
 ## Assembly evaluation - QUAST
 To evaluate the assembly we use the python based software tool QUAST which compares and evaluates the genome assembly from Canu. The following code was used to run QUAST in SLURM.
 ~~~
@@ -27,6 +29,7 @@ quast.py $INPUT -R $REF -o $OUTPUT
 ~~~
 The `$INPUT` is the fasta file from Canu and the `$REF` is a reference fasta file from the raw data. 
 (from the report.pfd in quast)
+Table 2. _The results from QUAST. This includes the Genome fraction, the duplication ratio, the largest alignment, the total aligned length, N50 and L50._
 |Report|my_DNA_assembly.contigs|
 |:---|:---|
 |Genome fraction (%)|97.567|
@@ -36,6 +39,7 @@ The `$INPUT` is the fasta file from Canu and the `$REF` is a reference fasta fil
 |N50|2562084|
 |L50|1|
 
+Table 3. _The results from QUAST. This shows the statistics over the misassemblies which includes how many misassemblies, the length of the misassembled contig, how many mismatches, indels and the length of the indels._
 |Misassemblies|my_DNA_assembly.contigs|
 |:---|:---|
 |Misassemblies|1|
@@ -44,6 +48,7 @@ The `$INPUT` is the fasta file from Canu and the `$REF` is a reference fasta fil
 |Indels|220|
 |Indels length|261|
 
+Table 4. _Results from QUAST. The table shows the statistics over the unaligned contigt. This includes how many fully unaligned contigs there were and the length of these._
 |Unaligned|my_DNA_assembly.contigs|
 |:---|:---|
 |Fully unaligned contigt|1|
@@ -51,9 +56,11 @@ The `$INPUT` is the fasta file from Canu and the `$REF` is a reference fasta fil
 
 <img width="485" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/a7f7db43-a921-4cf3-a5bc-e6779a789731">
 
+Figure 2. _A plot over the cumulative length of the contigs. The red line represents the assembled DNA and the blue line represents the reference genome._
 
 <img width="493" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/e488a071-444b-4eef-8834-508b602c3dd8">
 
+Figure 3. _A plot over the GC content of the assembled DNA and the reference DNA. _
 
 ## Annotation - Prokka
 To annotate the assembled genome from Canu we use the software tool Prokka. Prokka can predicting genes, identifying protein-coding sequences, and annotating functional elements. To run Prokka, the following command was used.
@@ -63,6 +70,8 @@ prokka --outdir $OUTPUT --force --addgenes --genus Leptospirillum --species ferr
 Where `force` overwrites existing files if there are any of the same in the output and `addgenes` adds gene features to the output file. `genus` `species` and `gram` all specify which type of bacterial genome it will annotate and the bacteria's egenskaper. Lastly, the parameter `usegenus` uses the specified species name as the output file and `prefix` sets the prefix for the output files. 
 
 The results from Prokka in compiled in the table below. 
+
+Table 5. _The results from Prokka of the statistics over the annotation._ 
 ||Result|
 |:---|:---|
 |Contigs|2|
@@ -83,10 +92,11 @@ From the program Canu we got a raw DNA alignment. However, to compare the gene c
 blastn -subject $FILE -query $IN -outfmt 6 > $OUT/blast_out.txt
 ~~~
 `-subject $FILE` is used to specify which query sequences that will be compared and `-query $IN` specifies the query sequence. `-outfmt 6` means that the output format should be a tabular format. 
+The output from BLAST, the ysk file and the reference genome is used to run through Artemis comparison tool (ACT). Using the commans `ACT` we can then use the three files to get the following image. 
 
 <img width="679" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/4b3fed70-12a2-44bd-8942-b3369217f08b">
 
-Figure XX
+Figure 4. 
 
 # 2. RNA analyses
 From the Illumina RNA raw reads we want to do a differential expression analysis. However, we firstly need to to a quality control of the reads, preprocess the reads, align the sequence and finally do a differential expression. To do this we use the programs FastQC, Trimmomatic, BWA, HTSeq and DESeq2 respectively. 
@@ -104,26 +114,26 @@ The results from FastQC can be seen in the following images.
  
 ![per_sequence_gc_content](https://github.com/corinneolivero/Genome_analysis/assets/92521444/a82ef884-d24f-4a5e-a281-2e95bad40bd7)
 
-Figure XXX.
+Figure 5. 
 
 
 Duplication level:
 
 ![duplication_levels](https://github.com/corinneolivero/Genome_analysis/assets/92521444/77ca8150-f8ba-421e-9b5e-bddf31b00b98)
 
-Figure XX. 
+Figure 6.  
 
 Sequence quality:
 
 ![per_sequence_quality](https://github.com/corinneolivero/Genome_analysis/assets/92521444/2e8073ef-1669-43d7-b230-e492360edb89)
 
-Figure XX.
+Figure 7. 
 
 Adaptor content:
 
 ![adapter_content](https://github.com/corinneolivero/Genome_analysis/assets/92521444/a4d8f2ab-2dcf-4673-9bde-4e1b4cc0d4c5)
 
-Figure XX.
+Figure 8. 
 
 
 ## Reads preprocessing - Trimmomatic
@@ -186,6 +196,7 @@ htseq-count -f bam -r pos -s reverse -t CDS -i ID $INPUT/${i}_bwa_sorted.bam $RE
 
 The results from HTSeq were 10 text files that looked like the following:
 
+Table 6. 
 |Genomic ID|Number of reads|
 |:---|:---|
 |KHDNGCID_02618|460|
@@ -202,7 +213,7 @@ From the results of the HTSeq, DESeq2 was used to...
 
 <img width="569" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/00d8a310-08e4-493f-8072-20f5d54d3412">
 
-  
+Figure 9. 
   
 
 
