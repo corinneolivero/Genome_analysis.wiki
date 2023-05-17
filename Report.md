@@ -199,6 +199,9 @@ From the results of the HTSeq, DESeq2 was used to...
 
 
   
+
+<img width="569" alt="image" src="https://github.com/corinneolivero/Genome_analysis/assets/92521444/00d8a310-08e4-493f-8072-20f5d54d3412">
+
   
   
 
