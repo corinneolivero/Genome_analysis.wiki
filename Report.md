@@ -183,8 +183,8 @@ Since the files were very large and my user has limited amount of space, I used 
 The results from BWA are five generated files with the names `lferrdb.amb`, `lferrdb.ann`, `lferrdb.bwt`, `lferrdb.pac`, `lferrdb.sa`. `lferrdb.amb` contains the prefix array and is used to locate potential alignment positions. `lferrdb.ann` has annotation information and `lferrdb.bwt`contains the BWT of the reference sequence. `lferrdb.pac` has the packed sequence and `lferrdb.sa` contains the suffix array. 
 
 
-## Differential expression - HTSeq and DESeq2
-To do the differential expression of the genome the python packade HTSeq was used. HTSeq can show the functionalities for counting reads mapped to genomic features. To run HTSeq the following code was used:
+## Read counting - HTSeq
+To count reads from the genome the python packade HTSeq was used. HTSeq can show the functionalities for counting reads mapped to genomic features. To run HTSeq the following code was used:
 ~~~
 htseq-count -f bam -r pos -s reverse -t CDS -i ID $INPUT/${i}_bwa_sorted.bam $REF > ${i}_count.txt
 ~~~
@@ -202,13 +202,16 @@ Table 6. _A small part from one of the text files from HTSeq. The table has the 
 
 The number of reads represent the number of reads that were mapped to that specific feature. This means that for the genomic feature KHDNGCID_02618, there were 460 reads that could be mapped to that feature. 
 
-From the results of the HTSeq, DESeq2 was used to...
+## Differential expression - DESeq2
 
+To study the genes and how they are expressed in different conditions we can use differential expression. One program to do this with is DESeq2 which is a R program that show significant changes in expression levels. For our bacteria Leptospirillum ferriphilum we look at the two different conditions: mineral and continous. 
+
+The three figures below (Figure 9, 10 and 11) show the relationship between the mean and standard deviation of gene expression across samples.
   
 
 ![Rplot](https://github.com/corinneolivero/Genome_analysis/assets/92521444/4964d556-9be9-4ddb-b79d-996b1968c094)
 
-Figure 9. _Plot showing the mean count on the x-axis and the standard deviation of the count on the y-axis. Each point on the plot represents a gene. In this plot the data used is rlog-transformed count data. _
+Figure 9. _Plot showing the mean count on the x-axis and the standard deviation of the count on the y-axis. Each point on the plot represents a gene. In this plot the data used is rlog-transformed count data._
 
 ![Rplot01](https://github.com/corinneolivero/Genome_analysis/assets/92521444/e51628ab-f3ed-4239-8f96-f71966e69cb9)
 
@@ -216,7 +219,11 @@ Figure 10. _Plot showing the mean count on the x-axis and the standard deviation
 
 ![Rplot02](https://github.com/corinneolivero/Genome_analysis/assets/92521444/0238f0d1-9030-48cf-84bb-6e077748504d)
 
-Figure 11. _Plot showing the mean count on the x-axis and the standard deviation of the count on the y-axis. Each point on the plot represents a gene. Plot over the variance-stabilized count data. _
+Figure 11. _Plot showing the mean count on the x-axis and the standard deviation of the count on the y-axis. Each point on the plot represents a gene. Plot over the variance-stabilized count data._
+
+
+As we can see from these figures, the line either goes a bit up or a bit down but stabilizes with a higher mean expression. 
+
 
 ![Rplot03](https://github.com/corinneolivero/Genome_analysis/assets/92521444/885b9fa0-4b3a-46cf-b4bd-0d357f707a6c)
 
@@ -233,3 +240,4 @@ Figure 14. _A heatmap visualizing the pairwise distances between samples based o
 ![Rplot06](https://github.com/corinneolivero/Genome_analysis/assets/92521444/57a38f3b-4ff2-470e-9a49-ce923128bdc5)
 
 Figure 15. _A heatmap over the 20 significantly differentially expressed genes with the rows represent the genes, and the columns represent the samples. The color intensity represents the expression levels, with higher expression values indicated by darker colors._
+
